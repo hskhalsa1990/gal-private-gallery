@@ -1,5 +1,3 @@
-@file:OptIn(androidx.media3.common.util.UnstableApi::class)
-
 package com.gal.ui.screens.viewer
 
 import android.app.Activity
