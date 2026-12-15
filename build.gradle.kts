@@ -80,11 +80,13 @@ android {
     sourceSets {
         getByName("main") {
             manifest.srcFile("AndroidManifest.xml")
-            java.srcDir("src")
-            res.srcDir("res")
+            kotlin.directories.add("src")
+            java.directories.add("src")
+            res.directories.add("res")
         }
         getByName("test") {
-            java.srcDir("tests")
+            kotlin.directories.add("tests")
+            java.directories.add("tests")
         }
     }
 
