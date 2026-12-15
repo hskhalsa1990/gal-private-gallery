@@ -74,8 +74,8 @@ object Adjustments {
     /** Darkens towards the corners. strength 0 is identity, 1 turns the corners black. */
     fun vignette(argb: Int, x: Int, y: Int, w: Int, h: Int, strength: Float): Int {
         if (strength <= 0f) return argb
-        val dx = (x - (w - 1) / 2f) / (w / 2f)
-        val dy = (y - (h - 1) / 2f) / (h / 2f)
+        val dx = (x - (w - 1) / 2f) / ((w - 1) / 2f).coerceAtLeast(0.5f)
+        val dy = (y - (h - 1) / 2f) / ((h - 1) / 2f).coerceAtLeast(0.5f)
         val r2 = (dx * dx + dy * dy) / 2f
         val gain = (1f - strength * r2).coerceIn(0f, 1f)
         return pack(

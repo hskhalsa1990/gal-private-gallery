@@ -15,6 +15,7 @@ object AutoEnhance {
     private const val CLIP = 0.01          // ignore the darkest / brightest 1% (specks, blown highlights)
     private const val MAX_CONTRAST = 1.6f  // never over-stretch flat images into noise
     private const val MAX_BRIGHTNESS = 0.3f
+    private const val MIN_BRIGHTNESS = -0.5f // stretching a bright, flat image needs a deeper cut than a lift
     private const val TARGET_MEAN = 110f   // lift photos whose average tone is still dark after stretching
     private const val SATURATION_BOOST = 1.1f
 
@@ -46,6 +47,6 @@ object AutoEnhance {
         val stretchedMean = contrast * (mean - low)
         brightness += ((TARGET_MEAN - stretchedMean).coerceIn(0f, 40f)) / 255f
 
-        return Adjust(brightness.coerceIn(-MAX_BRIGHTNESS, MAX_BRIGHTNESS), contrast, SATURATION_BOOST)
+        return Adjust(brightness.coerceIn(MIN_BRIGHTNESS, MAX_BRIGHTNESS), contrast, SATURATION_BOOST)
     }
 }
