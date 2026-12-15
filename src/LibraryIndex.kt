@@ -1,5 +1,6 @@
 package com.gal.data.index
 
+import com.gal.util.ImageScores
 import android.content.Context
 import android.provider.MediaStore
 import android.util.Size

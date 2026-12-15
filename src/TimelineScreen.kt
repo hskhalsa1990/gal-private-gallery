@@ -419,7 +419,6 @@ fun TimelineScreen(
                         else onMediaClick(item)
                     },
                     onMediaLongClick = { item -> selection.toggle(item.id) },
-                    modifier = Modifier.fillMaxSize(),
                     onColumnsChange = { viewModel.setGridColumns(it) },
                     onMediaDragSelect = { selection.add(it) },
                     jumpToMillis = jumpToMillis,

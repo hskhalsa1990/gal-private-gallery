@@ -1,5 +1,6 @@
 package com.gal.ui.screens.editor
 
+import kotlin.math.max
 import com.gal.util.SuggestedEdits
 import com.gal.util.Adjustments
 import com.gal.util.Retouch

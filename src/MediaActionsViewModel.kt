@@ -1,5 +1,6 @@
 package com.gal.ui.actions
 
+import com.gal.model.MediaType
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
